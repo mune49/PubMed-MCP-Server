@@ -8,7 +8,9 @@ from pubmed_web_search import search_key_words, search_advanced, get_pubmed_meta
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
 # Initialize FastMCP server
-mcp = FastMCP("pubmed")
+# ここで host と port を指定しておく（重要）
+mcp = FastMCP("pubmed", host="0.0.0.0", port=8000)
+
 
 @mcp.tool()
 async def search_pubmed_key_words(key_words: str, num_results: int = 10) -> List[Dict[str, Any]]:
@@ -132,9 +134,6 @@ async def deep_paper_analysis(pmid: Union[str, int]) -> Dict[str, str]:
 
 if __name__ == "__main__":
     logging.info("Starting PubMed MCP server")
-    mcp.run_http(
-        host="0.0.0.0",
-        port=8000,
-        endpoint="/mcp",
-    )
+    # Streamable HTTP で起動（ポートは上で指定済み）
+    mcp.run(transport="streamable-http")
 
