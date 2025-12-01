@@ -132,5 +132,9 @@ async def deep_paper_analysis(pmid: Union[str, int]) -> Dict[str, str]:
 
 if __name__ == "__main__":
     logging.info("Starting PubMed MCP server")
-    # Initialize and run the server
-    mcp.run(transport='stdio')
+    mcp.run_http(
+        host="0.0.0.0",
+        port=8000,
+        endpoint="/mcp",
+    )
+
